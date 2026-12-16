@@ -21,7 +21,7 @@ from pathlib import Path
 from qa_agent.report import write_report
 from qa_agent.tools import Site
 
-MODEL = os.environ.get("QA_AGENT_MODEL", "anthropic/claude-sonnet-4.6")
+MODEL = os.environ.get("QA_AGENT_MODEL", "anthropic/claude-haiku-5.5")
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 
 SYSTEM = """You are a senior QA engineer running the release gate for a web shop. A release candidate (RC) is
@@ -92,7 +92,7 @@ def _chat(messages: list[dict]) -> dict:
     raise RuntimeError("unreachable")
 
 
-def run(candidate: str, baseline: str, out_dir: Path, max_steps: int = 40, max_cost_usd: float = 1.50,
+def run(candidate: str, baseline: str, out_dir: Path, max_steps: int = 40, max_cost_usd: float = 0.50,
         chat=_chat) -> dict:
     site = Site(candidate, baseline)
     out_dir.mkdir(parents=True, exist_ok=True)
