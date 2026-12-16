@@ -116,6 +116,14 @@ class AgentLoopTests(unittest.TestCase):
         self.assertEqual({t["trace"]["trace_id"] for t in seen}, {"qa-agent-test"})
         self.assertEqual([t["trace"]["generation_name"] for t in seen], ["step 1", "step 2"])
 
+    def test_demo_page_escapes_model_text(self):
+        from qa_agent.demo import findings_table
+        from golden.score import score
+        run = {"findings": [{"severity": "critical", "page": "x.html", "title": "<script>alert(1)</script>"}]}
+        page = findings_table(run, score(run["findings"]))
+        self.assertNotIn("<script>", page)
+        self.assertIn("&lt;script&gt;", page)
+
     def test_budget_stops_runaway_loop(self):
         def looping_chat(messages):
             return {"usage": {"cost": 0.5}, "choices": [{"message": {"role": "assistant", "content": None, "tool_calls": [

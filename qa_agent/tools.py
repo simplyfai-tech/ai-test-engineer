@@ -15,7 +15,7 @@ import urllib.request
 from html.parser import HTMLParser
 
 PRICE = re.compile(r"\$\d[\d,]*(?:\.\d{2})?")
-UA = {"User-Agent": "ai-qa-agent/1.0"}
+UA = {"User-Agent": "ai-test-engineer/1.0"}
 
 
 class _Page(HTMLParser):

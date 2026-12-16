@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
-SHOP = "Northwind Outfitters"  # fictional store
+SHOP = "Example Outfitters"  # fictional store
 
 PRODUCTS = [
     {"slug": "trail-pack", "name": "Ridgeline Trail Pack", "price": 49.00, "img": "trail-pack.svg",
@@ -152,11 +152,11 @@ if __name__ == "__main__":
     build("stable", {"faults": False, "new_mug": False, "free_ship": 75.0, "about_rename": False})
     build("rc", {"faults": True, "new_mug": True, "free_ship": 60.0, "about_rename": True})
     (OUT / "index.html").write_text(
-        f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>AI QA Agent demo</title><style>{CSS}</style></head>"
-        "<body><main><h1>AI QA Agent: demo shop</h1><p>A fictional store built twice for testing an AI QA agent.</p><ul>"
+        f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>AI Test Engineer demo</title><style>{CSS}</style></head>"
+        "<body><main><h1>AI Test Engineer: demo shop</h1><p>A fictional store built twice for testing an AI QA agent.</p><ul>"
         "<li><a href='stable/index.html'>stable</a>: released, known-good build (baseline)</li>"
         "<li><a href='rc/index.html'>rc</a>: release candidate with 3 intended changes and 10 injected faults</li>"
         "<li><a href='rc/RELEASE_NOTES.md'>release notes</a></li></ul>"
-        "<p><a href='https://github.com/simplyfai-tech/ai-qa-agent'>Source and results on GitHub</a></p></main></body></html>")
+        "<p><a href='https://github.com/simplyfai-tech/ai-test-engineer'>Source and results on GitHub</a></p></main></body></html>")
     (OUT / ".nojekyll").write_text("")
     print("built docs/stable and docs/rc")

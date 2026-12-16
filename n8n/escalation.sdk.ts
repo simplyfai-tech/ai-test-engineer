@@ -14,7 +14,7 @@ const intake = trigger({
 const split = node({
   type: 'n8n-nodes-base.code',
   version: 2,
-  config: { name: 'Split findings', parameters: { mode: 'runOnceForAllItems', language: 'javaScript', jsCode: "const run = $input.first().json.body || $input.first().json;\nconst findings = run.findings || [];\nreturn findings.map((f, i) => ({ json: {\n  ...f,\n  n: i + 1,\n  total: findings.length,\n  recommendation: run.recommendation,\n  candidate: run.candidate,\n  issueTitle: ('[QA ' + f.severity + '] ' + f.title).slice(0, 200),\n  issueBody: [\n    '**Page:** ' + f.page,\n    '**Expected:** ' + f.expected,\n    '**Actual:** ' + f.actual,\n    '',\n    '**Evidence**',\n    '```',\n    String(f.evidence || '').slice(0, 3000),\n    '```',\n    '',\n    'Found by the AI QA Agent. Release gate: ' + run.recommendation + ' for ' + run.candidate,\n  ].join('\\n'),\n} }));" } },
+  config: { name: 'Split findings', parameters: { mode: 'runOnceForAllItems', language: 'javaScript', jsCode: "const run = $input.first().json.body || $input.first().json;\nconst findings = run.findings || [];\nreturn findings.map((f, i) => ({ json: {\n  ...f,\n  n: i + 1,\n  total: findings.length,\n  recommendation: run.recommendation,\n  candidate: run.candidate,\n  issueTitle: ('[QA ' + f.severity + '] ' + f.title).slice(0, 200),\n  issueBody: [\n    '**Page:** ' + f.page,\n    '**Expected:** ' + f.expected,\n    '**Actual:** ' + f.actual,\n    '',\n    '**Evidence**',\n    '```',\n    String(f.evidence || '').slice(0, 3000),\n    '```',\n    '',\n    'Found by the AI Test Engineer. Release gate: ' + run.recommendation + ' for ' + run.candidate,\n  ].join('\\n'),\n} }));" } },
   output: [{ title: 'Place order button missing', severity: 'critical', issueTitle: '[QA critical] Place order button missing', issueBody: '...', recommendation: 'NO-GO' }]
 });
 
@@ -81,7 +81,7 @@ const note = sticky(
   { color: 4 }
 );
 
-export default workflow('qa-escalation', 'AI QA Agent: release-gate escalation')
+export default workflow('qa-escalation', 'AI Test Engineer: release-gate escalation')
   .add(intake).to(split)
   .add(split).to(issue)
   .add(split).to(criticalOnly).to(call)

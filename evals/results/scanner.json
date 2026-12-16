@@ -191,8 +191,8 @@
     }
   },
   "run": {
-    "candidate": "http://127.0.0.1:56503/rc/",
-    "baseline": "http://127.0.0.1:56503/stable/",
+    "candidate": "http://127.0.0.1:58419/rc/",
+    "baseline": "http://127.0.0.1:58419/stable/",
     "model": "rule-based scanner",
     "recommendation": "NO-GO",
     "summary": "Every difference and every rule violation is reported; no triage.",
@@ -260,9 +260,9 @@
         "title": "text changed on index.html",
         "severity": "unranked",
         "page": "index.html",
-        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00 Camp Mug $12.00\"]",
-        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00\"]",
-        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00 Camp Mug $12.00\"]"
+        "evidence": "[\"- Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00\", \"+ Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00 Camp Mug $12.00\"]",
+        "expected": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00\"]",
+        "actual": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00 Camp Mug $12.00\"]"
       },
       {
         "title": "headings changed on about.html",
@@ -292,9 +292,9 @@
         "title": "text changed on about.html",
         "severity": "unranked",
         "page": "about.html",
-        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Our story Northwind Outfitters has outfitted day hikers since 2014\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Who we are Northwind Outfitters has outfitted day hikers since 2014\"]",
-        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Our story Northwind Outfitters has outfitted day hikers since 2014\"]",
-        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Who we are Northwind Outfitters has outfitted day hikers since 2014\"]"
+        "evidence": "[\"- Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Our story Example Outfitters has outfitted day hikers since 2014\", \"+ Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Who we are Example Outfitters has outfitted day hikers since 2014\"]",
+        "expected": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Our story Example Outfitters has outfitted day hikers since 2014\"]",
+        "actual": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Who we are Example Outfitters has outfitted day hikers since 2014\"]"
       },
       {
         "title": "Page returns HTTP 404: returns-policy.html",
@@ -324,9 +324,9 @@
         "title": "text changed on cart.html",
         "severity": "unranked",
         "page": "cart.html",
-        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $122.00 Shipping (free over $75.00) $0.00 Total $122.00 Proceed to checkout\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $122.00 Shipping (free ",
-        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $1",
-        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $1"
+        "evidence": "[\"- Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $122.00 Shipping (free over $75.00) $0.00 Total $122.00 Proceed to checkout\", \"+ Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $122.00 Shipping (free over",
+        "expected": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $122",
+        "actual": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $122"
       },
       {
         "title": "prices changed on product/trail-pack.html",
@@ -348,9 +348,9 @@
         "title": "text changed on product/trail-pack.html",
         "severity": "unranked",
         "page": "product/trail-pack.html",
-        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"- $49.00 Add to cart\", \"+ $54.00 Add to cart\"]",
-        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"$49.00 Add to cart\"]",
-        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"$54.00 Add to cart\"]"
+        "evidence": "[\"- Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"+ Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"- $49.00 Add to cart\", \"+ $54.00 Add to cart\"]",
+        "expected": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"$49.00 Add to cart\"]",
+        "actual": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"$54.00 Add to cart\"]"
       },
       {
         "title": "prices changed on product/bottle.html",
@@ -380,9 +380,9 @@
         "title": "text changed on product/bottle.html",
         "severity": "unranked",
         "page": "product/bottle.html",
-        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]",
-        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]",
-        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]"
+        "evidence": "[\"- Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\", \"+ Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]",
+        "expected": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]",
+        "actual": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]"
       },
       {
         "title": "prices changed on product/headlamp.html",
@@ -412,9 +412,9 @@
         "title": "text changed on product/headlamp.html",
         "severity": "unranked",
         "page": "product/headlamp.html",
-        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]",
-        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]",
-        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]"
+        "evidence": "[\"- Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\", \"+ Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]",
+        "expected": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]",
+        "actual": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]"
       },
       {
         "title": "New page not in baseline: product/mug.html",
@@ -428,8 +428,8 @@
         "title": "title changed on checkout.html",
         "severity": "unranked",
         "page": "checkout.html",
-        "evidence": "{\"baseline\": \"Checkout | Northwind Outfitters\", \"candidate\": \"TODO\"}",
-        "expected": "\"Checkout | Northwind Outfitters\"",
+        "evidence": "{\"baseline\": \"Checkout | Example Outfitters\", \"candidate\": \"TODO\"}",
+        "expected": "\"Checkout | Example Outfitters\"",
         "actual": "\"TODO\""
       },
       {
@@ -476,9 +476,9 @@
         "title": "text changed on checkout.html",
         "severity": "unranked",
         "page": "checkout.html",
-        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Checkout Full name Email Shipping address Card number Place order\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Checkout Full name Email Shipping address Card number\"]",
-        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Checkout Full name Email Shipping address Card number Place order\"]",
-        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Checkout Full name Email Shipping address Card number\"]"
+        "evidence": "[\"- Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Checkout Full name Email Shipping address Card number Place order\", \"+ Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Checkout Full name Email Shipping address Card number\"]",
+        "expected": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Checkout Full name Email Shipping address Card number Place order\"]",
+        "actual": "[\"Example Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Checkout Full name Email Shipping address Card number\"]"
       },
       {
         "title": "api/products.json is invalid JSON: Expecting property name enclosed in double quotes at line 18 column 5",

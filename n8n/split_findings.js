@@ -17,6 +17,6 @@ return findings.map((f, i) => ({ json: {
     String(f.evidence || '').slice(0, 3000),
     '```',
     '',
-    'Found by the AI QA Agent. Release gate: ' + run.recommendation + ' for ' + run.candidate,
+    'Found by the AI Test Engineer. Release gate: ' + run.recommendation + ' for ' + run.candidate,
   ].join('\n'),
 } }));

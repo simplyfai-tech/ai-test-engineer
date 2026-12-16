@@ -2,7 +2,7 @@
 
   python -m evals.run_eval                       # serves docs/ locally; scanner only (no key needed)
   OPENROUTER_API_KEY=... python -m evals.run_eval --agent
-  python -m evals.run_eval --base https://simplyfai-tech.github.io/ai-qa-agent   # against GitHub Pages
+  python -m evals.run_eval --base https://simplyfai-tech.github.io/ai-test-engineer   # against GitHub Pages
   python -m evals.run_eval --gate                # CI: fail if the scanner baseline regresses
 
 Writes evals/results/<runner>.json with the score and the findings.

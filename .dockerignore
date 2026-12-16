@@ -1,0 +1,9 @@
+.git
+runs
+evals
+tests
+n8n
+site_builder
+**/__pycache__
+.env
+.env.*

@@ -1,4 +1,4 @@
-"""AI QA Agent: an LLM test engineer that runs a release-candidate check on a web app.
+"""AI Test Engineer: an LLM test engineer that runs a release-candidate check on a web app.
 
 Loop: plan -> act (call a deterministic tool) -> observe (tool evidence) -> judge (intended change or
 defect?) -> report_finding ... -> finish. Bounded by a step budget and a cost budget; every step is
@@ -6,8 +6,8 @@ written to a JSONL trace.
 
 Model calls go through OpenRouter (OpenAI-compatible tool calling). Needs OPENROUTER_API_KEY.
 
-  python -m qa_agent.agent --candidate https://simplyfai-tech.github.io/ai-qa-agent/rc/ \
-                           --baseline  https://simplyfai-tech.github.io/ai-qa-agent/stable/
+  python -m qa_agent.agent --candidate https://simplyfai-tech.github.io/ai-test-engineer/rc/ \
+                           --baseline  https://simplyfai-tech.github.io/ai-test-engineer/stable/
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ _TRACE: dict = {}
 
 def trace_fields(session_id: str, step: int, candidate: str) -> dict:
     return {"session_id": session_id, "user": "portfolio-evals",
-            "trace": {"trace_id": session_id, "trace_name": "ai-qa-agent release gate",
+            "trace": {"trace_id": session_id, "trace_name": "ai-test-engineer release gate",
                       "generation_name": f"step {step}", "environment": "eval", "candidate": candidate,
                       "model": MODEL}}
 
@@ -91,7 +91,7 @@ def _chat(messages: list[dict]) -> dict:
             "tools": [{"type": "function", "function": t} for t in TOOLS], **_TRACE}
     req = urllib.request.Request(OPENROUTER, data=json.dumps(body).encode(), headers={
         "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "Content-Type": "application/json",
-        "X-Title": "ai-qa-agent"})
+        "X-Title": "ai-test-engineer"})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=120) as r:

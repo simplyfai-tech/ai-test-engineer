@@ -1,12 +1,32 @@
-# AI QA Agent
+# AI Test Engineer
 
 **An LLM test engineer that runs the release gate on a web app: it compares a release candidate with the stable build, reads the release notes, decides which differences are defects, and files each one with evidence and severity. It is scored against faults injected on purpose, the way a hardware-in-the-loop bench is.**
 
 Python (stdlib only) · Claude via OpenRouter (tool calling) · Langfuse · n8n · GitHub Actions · GitHub Pages
 
-![tests](https://github.com/simplyfai-tech/ai-qa-agent/actions/workflows/test.yml/badge.svg)
+![tests](https://github.com/simplyfai-tech/ai-test-engineer/actions/workflows/test.yml/badge.svg)
 
-**Live demo shop:** [stable build](https://simplyfai-tech.github.io/ai-qa-agent/stable/) · [release candidate](https://simplyfai-tech.github.io/ai-qa-agent/rc/) · [release notes](https://simplyfai-tech.github.io/ai-qa-agent/rc/RELEASE_NOTES.md)
+## Try it in one command
+
+Needs only [Docker](https://docs.docker.com/get-docker/).
+
+```bash
+git clone https://github.com/simplyfai-tech/ai-test-engineer && cd ai-test-engineer
+docker build -t ai-test-engineer .
+docker run --rm -p 8080:8080 ai-test-engineer
+```
+
+Open **http://localhost:8080/results/**. The container serves the demo shop, runs the release gate and shows the scorecard: what was found, what was missed, what was flagged by mistake, plus the answer key.
+
+That run uses the rule-based scanner only. To watch the AI agent run the same gate next to it, pass an [OpenRouter](https://openrouter.ai) key at run time (one run costs 1 to 2 cents):
+
+```bash
+docker run --rm -p 8080:8080 -e OPENROUTER_API_KEY=sk-or-... ai-test-engineer
+```
+
+The key exists only in the running container's environment: it is not baked into the image, not written to disk, and not shown on the results page. The image is 145 MB, stdlib Python only, and runs as a non-root user.
+
+**Live demo shop:** [stable build](https://simplyfai-tech.github.io/ai-test-engineer/stable/) · [release candidate](https://simplyfai-tech.github.io/ai-test-engineer/rc/) · [release notes](https://simplyfai-tech.github.io/ai-test-engineer/rc/RELEASE_NOTES.md)
 
 ---
 
@@ -87,7 +107,7 @@ Every model call goes through OpenRouter. With [OpenRouter Broadcast](https://op
 | Langfuse | Here |
 |---|---|
 | Session | one release-gate run, `qa-agent-<timestamp>` (also saved as `session_id` in the run summary) |
-| Trace | the same run, named `ai-qa-agent release gate` |
+| Trace | the same run, named `ai-test-engineer release gate` |
 | Generation | each reasoning step, `step 1` … `step N`: the tool calls it chose, tokens and cost |
 | Metadata | model, candidate URL, `environment=eval` |
 
@@ -101,8 +121,8 @@ python -m evals.run_eval --gate                 # scanner baseline on the golden
 export OPENROUTER_API_KEY=...                   # one key: Claude Haiku 5.5 via OpenRouter (QA_AGENT_MODEL to change)
 python -m evals.run_eval --agent                # agent + scanner, scored side by side
 python -m qa_agent.agent \
-  --candidate https://simplyfai-tech.github.io/ai-qa-agent/rc/ \
-  --baseline  https://simplyfai-tech.github.io/ai-qa-agent/stable/ \
+  --candidate https://simplyfai-tech.github.io/ai-test-engineer/rc/ \
+  --baseline  https://simplyfai-tech.github.io/ai-test-engineer/stable/ \
   --webhook   https://<your-n8n>/webhook/qa-release-gate   # optional escalation
 ```
 
@@ -145,3 +165,7 @@ tests/                       12 tests incl. the agent loop with a scripted model
 **Sasidhar Hari:** test and validation engineering leader moving agentic AI from proof of concept to production. Ten years building HIL/SIL benches and the release gate every vehicle software release passed through, at Ford, Scout Motors and GM. [LinkedIn](https://www.linkedin.com/in/sasidharhari)
 
 MIT licensed. The shop, its products and its domain are fictional.
+
+## Legal
+
+Independent personal project, not affiliated with or endorsed by OpenRouter, Anthropic or Langfuse; their names are trademarks of their owners. The demo shop, its brand, products and prices are fictional. The `api_key=DEMO-NOT-A-REAL-KEY` string in the release candidate is a deliberately planted fake for the agent to catch.
