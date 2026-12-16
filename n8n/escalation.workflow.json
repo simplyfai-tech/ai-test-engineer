@@ -1,0 +1,204 @@
+{
+  "name": "AI QA Agent: release-gate escalation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "qa-release-gate",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "f7337ee9-2441-4fbd-98bf-676cce860a78",
+      "name": "QA report intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "QA webhook token"
+        }
+      },
+      "webhookId": "92629944-ebb7-4959-8b49-dc1fb1487109"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const run = $input.first().json.body || $input.first().json;\nconst findings = run.findings || [];\nreturn findings.map((f, i) => ({ json: {\n  ...f,\n  n: i + 1,\n  total: findings.length,\n  recommendation: run.recommendation,\n  candidate: run.candidate,\n  issueTitle: ('[QA ' + f.severity + '] ' + f.title).slice(0, 200),\n  issueBody: [\n    '**Page:** ' + f.page,\n    '**Expected:** ' + f.expected,\n    '**Actual:** ' + f.actual,\n    '',\n    '**Evidence**',\n    '```',\n    String(f.evidence || '').slice(0, 3000),\n    '```',\n    '',\n    'Found by the AI QA Agent. Release gate: ' + run.recommendation + ' for ' + run.candidate,\n  ].join('\\n'),\n} }));"
+      },
+      "id": "88701d54-94d3-4c93-a3c7-c7a74dd50900",
+      "name": "Split findings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "issue",
+        "operation": "create",
+        "authentication": "accessToken",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "YOUR-GITHUB-OWNER"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "YOUR-APP-REPO"
+        },
+        "title": "={{ $json.issueTitle }}",
+        "body": "={{ $json.issueBody }}",
+        "labels": [
+          {
+            "label": "qa-agent"
+          },
+          {
+            "label": "={{ \"severity:\" + $json.severity }}"
+          }
+        ]
+      },
+      "id": "d6e27a43-a3eb-487b-8fd0-046ae6cd873a",
+      "name": "Open GitHub issue",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        500,
+        -100
+      ],
+      "credentials": {
+        "githubApi": {
+          "name": "GitHub"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ffaad088-d67e-4019-9dd9-41db957c90ae",
+              "leftValue": "={{ $json.severity }}",
+              "rightValue": "critical",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "74ecfaf0-bf20-40c5-93c4-d47b7424fbcc",
+      "name": "Critical only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        500,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "call",
+        "operation": "make",
+        "from": "+15550001111",
+        "to": "+15550002222",
+        "twiml": false,
+        "message": "=Release gate alert. {{ $(\"Split findings\").all().filter(i => i.json.severity === \"critical\").length }} critical defects found in the release candidate. Recommendation: {{ $json.recommendation }}. First critical issue: {{ $json.title }}.",
+        "options": {}
+      },
+      "id": "b471126f-4b5b-4677-8f31-850bf2303089",
+      "name": "Phone the release owner",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        740,
+        120
+      ],
+      "credentials": {
+        "twilioApi": {
+          "name": "Twilio"
+        }
+      },
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Release-gate escalation\nThe agent POSTs findings.json here (`python -m qa_agent.agent ... --webhook <url>`, with the header token).\n\nEvery finding becomes a labelled GitHub issue with its evidence. If any finding is **critical**, the release owner gets ONE phone call: the escalation pattern from the n8n multi-site monitoring template.\n\n**Setup:** set owner/repo on *Open GitHub issue* and both phone numbers on *Phone the release owner*.",
+        "width": 560,
+        "height": 220,
+        "color": 4
+      },
+      "id": "3ad88389-dc32-4968-9fe9-9ed517c8841a",
+      "name": "Escalation note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "QA report intake": {
+      "main": [
+        [
+          {
+            "node": "Split findings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split findings": {
+      "main": [
+        [
+          {
+            "node": "Open GitHub issue",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Critical only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Critical only": {
+      "main": [
+        [
+          {
+            "node": "Phone the release owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

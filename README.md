@@ -1,0 +1,127 @@
+# AI QA Agent
+
+**An LLM test engineer that runs the release gate on a web app: it compares a release candidate with the stable build, reads the release notes, decides which differences are defects, and files each one with evidence and severity. It is scored against faults injected on purpose, the way a hardware-in-the-loop bench is.**
+
+Python (stdlib only) · Claude via OpenRouter (tool calling) · n8n · GitHub Actions · GitHub Pages
+
+![tests](https://github.com/simplyfai-tech/ai-qa-agent/actions/workflows/test.yml/badge.svg)
+
+**Live demo shop:** [stable build](https://simplyfai-tech.github.io/ai-qa-agent/stable/) · [release candidate](https://simplyfai-tech.github.io/ai-qa-agent/rc/) · [release notes](https://simplyfai-tech.github.io/ai-qa-agent/rc/RELEASE_NOTES.md)
+
+---
+
+## Why
+
+On a vehicle HIL bench you prove a test system works by **injecting faults** (an open circuit, a dropped CAN frame, an out-of-range signal) and checking it catches every one, without flagging normal behaviour. This project applies that discipline to an AI agent.
+
+The hard part of release testing isn't spotting differences. A diff tool finds those instantly. It's **judgement**: which differences were intended, which are defects, and which defect should stop the release. That judgement is what the agent is for, so that's what the eval measures.
+
+## The test bench
+
+[`site_builder/build_site.py`](site_builder/build_site.py) builds a fictional shop twice from one template:
+
+- **`stable`**: the released, known-good build.
+- **`rc`**: the release candidate, with **3 intended changes** documented in its release notes and **10 injected faults** (every one marked `FAULT B0x` in the source).
+
+| ID | Injected fault | Severity |
+|---|---|---|
+| B01 | Nav "Returns" link → 404 on every page | major |
+| B02 | Trail Pack product page says $54, catalog and API say $49 | major |
+| B03 | "Place order" button missing from checkout | **critical** |
+| B04 | Cart total $112, items add up to $122 | **critical** |
+| B05 | Headlamp image 404 | minor |
+| B06 | Bottle image has no alt text | minor |
+| B07 | Email field lost `type=email required` | major |
+| B08 | `api/products.json` is invalid JSON | major |
+| B09 | Checkout `<title>` is "TODO" | minor |
+| B10 | HTML comment leaks an internal staging payments URL with a key | major |
+
+**Intended changes (must NOT be flagged):** a new product (Camp Mug), free-shipping threshold lowered from $75 to $60, and an About page heading rename.
+
+The golden set with match rules is in [`golden/seeded_bugs.json`](golden/seeded_bugs.json).
+
+## How the agent works
+
+```mermaid
+flowchart TB
+  C(["Release candidate URL + stable URL"]) --> RN["read_text: RELEASE_NOTES.md<br/>(what is SUPPOSED to change)"]
+  RN --> P["Plan: crawl pages, list checks"]
+  P --> ACT["Act: call a deterministic tool"]
+  ACT --> OBS["Observe: evidence<br/>status codes, diffs, prices, inputs"]
+  OBS --> J{"Judge: intended,<br/>harmless or defect?"}
+  J -->|defect| RF["report_finding<br/>severity + quoted evidence"]
+  J -->|next check| ACT
+  RF --> ACT
+  OBS --> B{"Budget left?<br/>40 steps · $1.50"}
+  B -->|no| STOP["Stop: INCOMPLETE"]
+  J -->|all checked| FIN["finish: GO / NO-GO"]
+  FIN --> OUT["findings.json · report.md · trace.jsonl"]
+  OUT --> N8N["n8n escalation:<br/>GitHub issue per finding,<br/>phone call if critical"]
+```
+
+- **The LLM decides, the tools measure.** Seven deterministic tools ([`qa_agent/tools.py`](qa_agent/tools.py)): `crawl`, `fetch_page`, `compare_with_baseline`, `check_links`, `check_accessibility`, `fetch_json`, `read_text`. The model never fetches or parses anything itself, so every finding traces to real tool output.
+- **Evidence or it didn't happen.** `report_finding` requires quoted evidence, expected and actual values, and a severity from a fixed rubric.
+- **Bounded.** A step budget and a cost budget (OpenRouter returns per-call cost); a run that hits a limit ends as `INCOMPLETE`, never a silent GO.
+- **Auditable.** Every model thought, tool call and tool result goes to `trace.jsonl`.
+
+## Results
+
+| Runner | Bug recall | Critical recall | Severity accuracy | False alarms on intended changes | Noise findings | Total findings |
+|---|---|---|---|---|---|---|
+| Rule-based scanner (no AI) | 10/10 | 2/2 | n/a (cannot rank) | **7** | **11** | 36 |
+| AI QA Agent (Claude Sonnet 4.6) | *pending first run* | | | | | |
+
+The scanner baseline is real and runs in CI. It shows the problem clearly: a diff tool **catches everything and buries it**. 36 findings, half of them noise or intended changes, with no way to tell a cosmetic title from a checkout that can't take an order. The agent's job is to reach the same recall with near-zero false alarms and correct severity. Its row is filled in from a real run (`--agent`, below), never estimated.
+
+## Run it
+
+```bash
+python -m unittest discover tests -v            # tools, scorer, agent loop (scripted model), no key needed
+python -m evals.run_eval --gate                 # scanner baseline on the golden set
+export OPENROUTER_API_KEY=...                   # one key: Claude via OpenRouter
+python -m evals.run_eval --agent                # agent + scanner, scored side by side
+python -m qa_agent.agent \
+  --candidate https://simplyfai-tech.github.io/ai-qa-agent/rc/ \
+  --baseline  https://simplyfai-tech.github.io/ai-qa-agent/stable/ \
+  --webhook   https://<your-n8n>/webhook/qa-release-gate   # optional escalation
+```
+
+Each run writes `findings.json`, a `report.md` release-gate report, and `trace.jsonl`. Point `--candidate` and `--baseline` at any two builds of your own site.
+
+**n8n escalation** ([`n8n/escalation.workflow.json`](n8n/escalation.workflow.json)): a token-protected webhook receives the agent's findings, opens a labelled GitHub issue per finding, and if anything is critical, phones the release owner once via Twilio. The code node is in [`n8n/split_findings.js`](n8n/split_findings.js); the SDK source was checked with n8n's validator.
+
+## Scoring
+
+[`golden/score.py`](golden/score.py) matches each finding to a seeded bug when its text hits every keyword group of that bug's rule:
+
+- **bug recall / critical recall:** injected faults found
+- **severity accuracy:** found bugs reported at the golden severity
+- **false alarms:** findings that flag an *intended* change
+- **noise:** findings matching nothing, reviewed by hand, since a real defect outside the golden set would land here too
+
+## Repo map
+
+```
+site_builder/build_site.py   one template → docs/stable + docs/rc (faults marked FAULT B0x)
+docs/                        the built shop, served by GitHub Pages
+golden/                      seeded_bugs.json (golden set) + score.py
+qa_agent/tools.py            deterministic tools (stdlib HTML parser + urllib)
+qa_agent/agent.py            LLM loop: OpenRouter tool calling, budgets, trace, report
+qa_agent/scanner.py          rule-based baseline
+evals/run_eval.py            serve docs locally, run scanner/agent, score, gate
+n8n/                         escalation workflow (JSON + SDK + code)
+tests/                       12 tests incl. the agent loop with a scripted model
+```
+
+## What I'd add next
+
+- Browser tools (Playwright) for JavaScript behaviour: add to cart, submit the form
+- Run the agent N times per model and report variance; a release gate must be repeatable
+- A second fault set the prompt has never seen, to check the agent isn't tuned to these ten
+- The agent's own release gate: fail CI if bug recall drops or false alarms rise after a prompt or model change
+
+## Author
+
+**Sasidhar Hari:** test and validation engineering leader moving agentic AI from proof of concept to production. Ten years building HIL/SIL benches and the release gate every vehicle software release passed through, at Ford, Scout Motors and GM. [LinkedIn](https://www.linkedin.com/in/sasidharhari)
+
+MIT licensed. The shop, its products and its domain are fictional.

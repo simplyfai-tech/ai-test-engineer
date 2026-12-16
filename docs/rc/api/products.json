@@ -1,0 +1,25 @@
+{
+  "currency": "USD",
+  "products": [
+    {
+      "slug": "trail-pack",
+      "name": "Ridgeline Trail Pack",
+      "price": 49.0
+    },
+    {
+      "slug": "bottle",
+      "name": "Insulated Bottle",
+      "price": 24.0
+    },
+    {
+      "slug": "headlamp",
+      "name": "Summit Headlamp",
+      "price": 35.0,
+    },
+    {
+      "slug": "mug",
+      "name": "Camp Mug",
+      "price": 12.0
+    }
+  ]
+}

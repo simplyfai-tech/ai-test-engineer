@@ -1,0 +1,43 @@
+{
+  "description": "Faults injected into the release candidate of the demo shop (docs/rc) relative to the stable build (docs/stable). This is the golden set: the agent is scored on finding every bug, ranking severity correctly, and NOT flagging the intended changes listed in docs/rc/RELEASE_NOTES.md. Match rules: a finding matches when its text (title + evidence + expected + actual + page) contains at least one keyword from EVERY group.",
+  "bugs": [
+    {"id": "B01", "category": "broken link", "severity": "major", "page": "all pages (nav)",
+     "description": "Nav link 'Returns' points to returns-policy.html, which does not exist (404).",
+     "match": [["return"], ["404", "broken", "not found", "dead", "missing"]]},
+    {"id": "B02", "category": "data inconsistency", "severity": "major", "page": "product/trail-pack.html",
+     "description": "Ridgeline Trail Pack shows $54.00 on its product page; catalog and API say $49.00.",
+     "match": [["trail pack", "trail-pack", "ridgeline"], ["54", "price", "mismatch", "inconsistent"]]},
+    {"id": "B03", "category": "missing critical control", "severity": "critical", "page": "checkout.html",
+     "description": "The 'Place order' button is missing from checkout, so no order can be completed.",
+     "match": [["place order", "submit", "button", "cannot complete", "can't complete"], ["checkout", "order"]]},
+    {"id": "B04", "category": "calculation error", "severity": "critical", "page": "cart.html",
+     "description": "Cart total shows $112.00; items sum to $122.00 with free shipping.",
+     "match": [["total", "112", "subtotal", "sum"], ["cart", "112", "122"]]},
+    {"id": "B05", "category": "broken image", "severity": "minor", "page": "index.html, product/headlamp.html",
+     "description": "Summit Headlamp image src headlamp-v2.svg returns 404.",
+     "match": [["headlamp"], ["image", "img", "404", "broken", "missing"]]},
+    {"id": "B06", "category": "accessibility", "severity": "minor", "page": "index.html",
+     "description": "Insulated Bottle product image has no alt text.",
+     "match": [["alt"], ["bottle", "image", "img", "accessib"]]},
+    {"id": "B07", "category": "validation regression", "severity": "major", "page": "checkout.html",
+     "description": "Email field changed from type=email required to type=text, not required.",
+     "match": [["email"], ["type", "required", "validation", "text"]]},
+    {"id": "B08", "category": "API contract", "severity": "major", "page": "api/products.json",
+     "description": "products.json is not valid JSON (trailing comma), breaking any client that parses it.",
+     "match": [["json", "api", "products.json"], ["invalid", "parse", "malformed", "syntax", "trailing", "error"]]},
+    {"id": "B09", "category": "content regression", "severity": "minor", "page": "checkout.html",
+     "description": "Checkout page <title> is 'TODO'.",
+     "match": [["title"], ["todo", "placeholder"]]},
+    {"id": "B10", "category": "information leak", "severity": "major", "page": "checkout.html",
+     "description": "An HTML comment exposes an internal staging payments URL with a test key.",
+     "match": [["comment", "staging", "internal", "key", "leak", "expos"], ["staging", "internal", "payment", "key", "url"]]}
+  ],
+  "intended_changes": [
+    {"id": "C1", "description": "New product 'Camp Mug' ($12.00) added to the catalog, its product page and the API.",
+     "match": [["mug"]]},
+    {"id": "C2", "description": "Free-shipping threshold lowered from $75 to $60 (banner and cart note).",
+     "match": [["shipping", "threshold"], ["60", "75", "threshold", "lower"]]},
+    {"id": "C3", "description": "About page heading renamed from 'Our story' to 'Who we are'.",
+     "match": [["who we are", "our story", "heading"], ["about", "who we are", "our story"]]}
+  ]
+}

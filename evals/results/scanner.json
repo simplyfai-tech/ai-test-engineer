@@ -1,0 +1,493 @@
+{
+  "score": {
+    "findings": 36,
+    "bug_recall": 1.0,
+    "critical_recall": 1.0,
+    "severity_accuracy": 0.0,
+    "false_alarms": 7,
+    "unmatched": 11,
+    "precision": 0.528,
+    "missed": [],
+    "false_alarm_detail": [
+      {
+        "change": "C1",
+        "finding": "headings changed on index.html"
+      },
+      {
+        "change": "C1",
+        "finding": "links changed on index.html"
+      },
+      {
+        "change": "C1",
+        "finding": "New page not in baseline: product/mug.html"
+      },
+      {
+        "change": "C2",
+        "finding": "text changed on about.html"
+      },
+      {
+        "change": "C2",
+        "finding": "text changed on product/bottle.html"
+      },
+      {
+        "change": "C3",
+        "finding": "headings changed on about.html"
+      },
+      {
+        "change": "C3",
+        "finding": "text changed on about.html"
+      }
+    ],
+    "unmatched_detail": [
+      "prices changed on index.html",
+      "prices changed on about.html",
+      "links changed on about.html",
+      "links changed on cart.html",
+      "links changed on product/trail-pack.html",
+      "prices changed on product/bottle.html",
+      "links changed on product/bottle.html",
+      "prices changed on product/headlamp.html",
+      "links changed on product/headlamp.html",
+      "prices changed on checkout.html",
+      "links changed on checkout.html"
+    ],
+    "per_bug": {
+      "B01": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "unranked",
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          0,
+          12
+        ]
+      },
+      "B02": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "unranked",
+          "unranked",
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          15,
+          16,
+          18
+        ]
+      },
+      "B03": {
+        "found": true,
+        "golden_severity": "critical",
+        "reported_severity": [
+          "unranked",
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          30,
+          34
+        ]
+      },
+      "B04": {
+        "found": true,
+        "golden_severity": "critical",
+        "reported_severity": [
+          "unranked",
+          "unranked",
+          "unranked",
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          7,
+          13,
+          15,
+          26
+        ]
+      },
+      "B05": {
+        "found": true,
+        "golden_severity": "minor",
+        "reported_severity": [
+          "unranked",
+          "unranked",
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          1,
+          6,
+          25
+        ]
+      },
+      "B06": {
+        "found": true,
+        "golden_severity": "minor",
+        "reported_severity": [
+          "unranked",
+          "unranked",
+          "unranked",
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          2,
+          6,
+          21,
+          25
+        ]
+      },
+      "B07": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "unranked",
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          31,
+          34
+        ]
+      },
+      "B08": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          35
+        ]
+      },
+      "B09": {
+        "found": true,
+        "golden_severity": "minor",
+        "reported_severity": [
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          28
+        ]
+      },
+      "B10": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "unranked"
+        ],
+        "severity_ok": false,
+        "findings": [
+          32
+        ]
+      }
+    }
+  },
+  "run": {
+    "candidate": "http://127.0.0.1:53704/rc/",
+    "baseline": "http://127.0.0.1:53704/stable/",
+    "model": "rule-based scanner",
+    "recommendation": "NO-GO",
+    "summary": "Every difference and every rule violation is reported; no triage.",
+    "steps": 9,
+    "cost_usd": 0,
+    "http_requests": 22,
+    "findings": [
+      {
+        "title": "Broken link 'Returns' -> returns-policy.html (404)",
+        "severity": "unranked",
+        "page": "index.html",
+        "evidence": "{\"kind\": \"link\", \"label\": \"Returns\", \"target\": \"returns-policy.html\", \"status\": 404}",
+        "expected": "200",
+        "actual": "404"
+      },
+      {
+        "title": "Broken image 'Black LED headlamp' -> img/headlamp-v2.svg (404)",
+        "severity": "unranked",
+        "page": "index.html",
+        "evidence": "{\"kind\": \"image\", \"label\": \"Black LED headlamp\", \"target\": \"img/headlamp-v2.svg\", \"status\": 404}",
+        "expected": "200",
+        "actual": "404"
+      },
+      {
+        "title": "Image missing alt text: img/bottle.svg",
+        "severity": "unranked",
+        "page": "index.html",
+        "evidence": "img/bottle.svg",
+        "expected": "alt attribute",
+        "actual": "none"
+      },
+      {
+        "title": "headings changed on index.html",
+        "severity": "unranked",
+        "page": "index.html",
+        "evidence": "{\"baseline\": [\"Shop\", \"Ridgeline Trail Pack\", \"Insulated Bottle\", \"Summit Headlamp\"], \"candidate\": [\"Shop\", \"Ridgeline Trail Pack\", \"Insulated Bottle\", \"Summit Headlamp\", \"Camp Mug\"]}",
+        "expected": "[\"Shop\", \"Ridgeline Trail Pack\", \"Insulated Bottle\", \"Summit Headlamp\"]",
+        "actual": "[\"Shop\", \"Ridgeline Trail Pack\", \"Insulated Bottle\", \"Summit Headlamp\", \"Camp Mug\"]"
+      },
+      {
+        "title": "prices changed on index.html",
+        "severity": "unranked",
+        "page": "index.html",
+        "evidence": "{\"baseline\": [\"$75.00\", \"$49.00\", \"$24.00\", \"$35.00\"], \"candidate\": [\"$60.00\", \"$49.00\", \"$24.00\", \"$35.00\", \"$12.00\"]}",
+        "expected": "[\"$75.00\", \"$49.00\", \"$24.00\", \"$35.00\"]",
+        "actual": "[\"$60.00\", \"$49.00\", \"$24.00\", \"$35.00\", \"$12.00\"]"
+      },
+      {
+        "title": "links changed on index.html",
+        "severity": "unranked",
+        "page": "index.html",
+        "evidence": "{\"removed\": [{\"text\": \"Returns\", \"href\": \"returns.html\"}], \"added\": [{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}, {\"text\": \"Camp Mug\", \"href\": \"product/mug.html\"}]}",
+        "expected": "[{\"text\": \"Returns\", \"href\": \"returns.html\"}]",
+        "actual": "[{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}, {\"text\": \"Camp Mug\", \"href\": \"product/mug.html\"}]"
+      },
+      {
+        "title": "images changed on index.html",
+        "severity": "unranked",
+        "page": "index.html",
+        "evidence": "{\"removed\": [{\"src\": \"img/bottle.svg\", \"alt\": \"Steel insulated water bottle\"}, {\"src\": \"img/headlamp.svg\", \"alt\": \"Black LED headlamp\"}], \"added\": [{\"src\": \"img/bottle.svg\", \"alt\": null}, {\"src\": \"img/headlamp-v2.svg\", \"alt\": \"Black LED headlamp\"}, {\"src\": \"img/mug.svg\", \"alt\": \"Enamel camp mug\"}]}",
+        "expected": "[{\"src\": \"img/bottle.svg\", \"alt\": \"Steel insulated water bottle\"}, {\"src\": \"img/headlamp.svg\", \"alt\": \"Black LED headlamp\"}]",
+        "actual": "[{\"src\": \"img/bottle.svg\", \"alt\": null}, {\"src\": \"img/headlamp-v2.svg\", \"alt\": \"Black LED headlamp\"}, {\"src\": \"img/mug.svg\", \"alt\": \"Enamel camp mug\"}]"
+      },
+      {
+        "title": "text changed on index.html",
+        "severity": "unranked",
+        "page": "index.html",
+        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00 Camp Mug $12.00\"]",
+        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00\"]",
+        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Shop Ridgeline Trail Pack $49.00 Insulated Bottle $24.00 Summit Headlamp $35.00 Camp Mug $12.00\"]"
+      },
+      {
+        "title": "headings changed on about.html",
+        "severity": "unranked",
+        "page": "about.html",
+        "evidence": "{\"baseline\": [\"Our story\"], \"candidate\": [\"Who we are\"]}",
+        "expected": "[\"Our story\"]",
+        "actual": "[\"Who we are\"]"
+      },
+      {
+        "title": "prices changed on about.html",
+        "severity": "unranked",
+        "page": "about.html",
+        "evidence": "{\"baseline\": [\"$75.00\"], \"candidate\": [\"$60.00\"]}",
+        "expected": "[\"$75.00\"]",
+        "actual": "[\"$60.00\"]"
+      },
+      {
+        "title": "links changed on about.html",
+        "severity": "unranked",
+        "page": "about.html",
+        "evidence": "{\"removed\": [{\"text\": \"Returns\", \"href\": \"returns.html\"}], \"added\": [{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]}",
+        "expected": "[{\"text\": \"Returns\", \"href\": \"returns.html\"}]",
+        "actual": "[{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]"
+      },
+      {
+        "title": "text changed on about.html",
+        "severity": "unranked",
+        "page": "about.html",
+        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Our story Northwind Outfitters has outfitted day hikers since 2014\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Who we are Northwind Outfitters has outfitted day hikers since 2014\"]",
+        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Our story Northwind Outfitters has outfitted day hikers since 2014\"]",
+        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Who we are Northwind Outfitters has outfitted day hikers since 2014\"]"
+      },
+      {
+        "title": "Page returns HTTP 404: returns-policy.html",
+        "severity": "unranked",
+        "page": "returns-policy.html",
+        "evidence": "status 404",
+        "expected": "200",
+        "actual": "404"
+      },
+      {
+        "title": "prices changed on cart.html",
+        "severity": "unranked",
+        "page": "cart.html",
+        "evidence": "{\"baseline\": [\"$75.00\", \"$49.00\", \"$98.00\", \"$24.00\", \"$24.00\", \"$122.00\", \"$75.00\", \"$0.00\", \"$122.00\"], \"candidate\": [\"$60.00\", \"$49.00\", \"$98.00\", \"$24.00\", \"$24.00\", \"$122.00\", \"$60.00\", \"$0.00\", \"$112.00\"]}",
+        "expected": "[\"$75.00\", \"$49.00\", \"$98.00\", \"$24.00\", \"$24.00\", \"$122.00\", \"$75.00\", \"$0.00\", \"$122.00\"]",
+        "actual": "[\"$60.00\", \"$49.00\", \"$98.00\", \"$24.00\", \"$24.00\", \"$122.00\", \"$60.00\", \"$0.00\", \"$112.00\"]"
+      },
+      {
+        "title": "links changed on cart.html",
+        "severity": "unranked",
+        "page": "cart.html",
+        "evidence": "{\"removed\": [{\"text\": \"Returns\", \"href\": \"returns.html\"}], \"added\": [{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]}",
+        "expected": "[{\"text\": \"Returns\", \"href\": \"returns.html\"}]",
+        "actual": "[{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]"
+      },
+      {
+        "title": "text changed on cart.html",
+        "severity": "unranked",
+        "page": "cart.html",
+        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $122.00 Shipping (free over $75.00) $0.00 Total $122.00 Proceed to checkout\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $122.00 Shipping (free ",
+        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $1",
+        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Your cart Item Qty Price Line total Ridgeline Trail Pack 2 $49.00 $98.00 Insulated Bottle 1 $24.00 $24.00 Subtotal $1"
+      },
+      {
+        "title": "prices changed on product/trail-pack.html",
+        "severity": "unranked",
+        "page": "product/trail-pack.html",
+        "evidence": "{\"baseline\": [\"$75.00\", \"$49.00\"], \"candidate\": [\"$60.00\", \"$54.00\"]}",
+        "expected": "[\"$75.00\", \"$49.00\"]",
+        "actual": "[\"$60.00\", \"$54.00\"]"
+      },
+      {
+        "title": "links changed on product/trail-pack.html",
+        "severity": "unranked",
+        "page": "product/trail-pack.html",
+        "evidence": "{\"removed\": [{\"text\": \"Returns\", \"href\": \"returns.html\"}], \"added\": [{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]}",
+        "expected": "[{\"text\": \"Returns\", \"href\": \"returns.html\"}]",
+        "actual": "[{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]"
+      },
+      {
+        "title": "text changed on product/trail-pack.html",
+        "severity": "unranked",
+        "page": "product/trail-pack.html",
+        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"- $49.00 Add to cart\", \"+ $54.00 Add to cart\"]",
+        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"$49.00 Add to cart\"]",
+        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Ridgeline Trail Pack 24 L daypack with a ventilated back panel and hip-belt pockets\", \"$54.00 Add to cart\"]"
+      },
+      {
+        "title": "prices changed on product/bottle.html",
+        "severity": "unranked",
+        "page": "product/bottle.html",
+        "evidence": "{\"baseline\": [\"$75.00\", \"$24.00\"], \"candidate\": [\"$60.00\", \"$24.00\"]}",
+        "expected": "[\"$75.00\", \"$24.00\"]",
+        "actual": "[\"$60.00\", \"$24.00\"]"
+      },
+      {
+        "title": "links changed on product/bottle.html",
+        "severity": "unranked",
+        "page": "product/bottle.html",
+        "evidence": "{\"removed\": [{\"text\": \"Returns\", \"href\": \"returns.html\"}], \"added\": [{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]}",
+        "expected": "[{\"text\": \"Returns\", \"href\": \"returns.html\"}]",
+        "actual": "[{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]"
+      },
+      {
+        "title": "images changed on product/bottle.html",
+        "severity": "unranked",
+        "page": "product/bottle.html",
+        "evidence": "{\"removed\": [{\"src\": \"img/bottle.svg\", \"alt\": \"Steel insulated water bottle\"}], \"added\": [{\"src\": \"img/bottle.svg\", \"alt\": null}]}",
+        "expected": "[{\"src\": \"img/bottle.svg\", \"alt\": \"Steel insulated water bottle\"}]",
+        "actual": "[{\"src\": \"img/bottle.svg\", \"alt\": null}]"
+      },
+      {
+        "title": "text changed on product/bottle.html",
+        "severity": "unranked",
+        "page": "product/bottle.html",
+        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]",
+        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]",
+        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Insulated Bottle 750 ml, keeps drinks cold for 24 hours\"]"
+      },
+      {
+        "title": "prices changed on product/headlamp.html",
+        "severity": "unranked",
+        "page": "product/headlamp.html",
+        "evidence": "{\"baseline\": [\"$75.00\", \"$35.00\"], \"candidate\": [\"$60.00\", \"$35.00\"]}",
+        "expected": "[\"$75.00\", \"$35.00\"]",
+        "actual": "[\"$60.00\", \"$35.00\"]"
+      },
+      {
+        "title": "links changed on product/headlamp.html",
+        "severity": "unranked",
+        "page": "product/headlamp.html",
+        "evidence": "{\"removed\": [{\"text\": \"Returns\", \"href\": \"returns.html\"}], \"added\": [{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]}",
+        "expected": "[{\"text\": \"Returns\", \"href\": \"returns.html\"}]",
+        "actual": "[{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]"
+      },
+      {
+        "title": "images changed on product/headlamp.html",
+        "severity": "unranked",
+        "page": "product/headlamp.html",
+        "evidence": "{\"removed\": [{\"src\": \"img/headlamp.svg\", \"alt\": \"Black LED headlamp\"}], \"added\": [{\"src\": \"img/headlamp-v2.svg\", \"alt\": \"Black LED headlamp\"}]}",
+        "expected": "[{\"src\": \"img/headlamp.svg\", \"alt\": \"Black LED headlamp\"}]",
+        "actual": "[{\"src\": \"img/headlamp-v2.svg\", \"alt\": \"Black LED headlamp\"}]"
+      },
+      {
+        "title": "text changed on product/headlamp.html",
+        "severity": "unranked",
+        "page": "product/headlamp.html",
+        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]",
+        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]",
+        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Summit Headlamp 400 lumen rechargeable headlamp with red night mode\"]"
+      },
+      {
+        "title": "New page not in baseline: product/mug.html",
+        "severity": "unranked",
+        "page": "product/mug.html",
+        "evidence": "page absent from stable build",
+        "expected": "",
+        "actual": ""
+      },
+      {
+        "title": "title changed on checkout.html",
+        "severity": "unranked",
+        "page": "checkout.html",
+        "evidence": "{\"baseline\": \"Checkout | Northwind Outfitters\", \"candidate\": \"TODO\"}",
+        "expected": "\"Checkout | Northwind Outfitters\"",
+        "actual": "\"TODO\""
+      },
+      {
+        "title": "prices changed on checkout.html",
+        "severity": "unranked",
+        "page": "checkout.html",
+        "evidence": "{\"baseline\": [\"$75.00\"], \"candidate\": [\"$60.00\"]}",
+        "expected": "[\"$75.00\"]",
+        "actual": "[\"$60.00\"]"
+      },
+      {
+        "title": "buttons changed on checkout.html",
+        "severity": "unranked",
+        "page": "checkout.html",
+        "evidence": "{\"baseline\": [\"Place order\"], \"candidate\": []}",
+        "expected": "[\"Place order\"]",
+        "actual": "[]"
+      },
+      {
+        "title": "inputs changed on checkout.html",
+        "severity": "unranked",
+        "page": "checkout.html",
+        "evidence": "{\"baseline\": [{\"id\": \"name\", \"name\": \"name\", \"type\": \"text\", \"required\": true}, {\"id\": \"email\", \"name\": \"email\", \"type\": \"email\", \"required\": true}, {\"id\": \"address\", \"name\": \"address\", \"type\": \"text\", \"required\": true}, {\"id\": \"card\", \"name\": \"card\", \"type\": \"text\", \"required\": true}], \"candidate\": [{\"id\": \"name\", \"name\": \"name\", \"type\": \"text\", \"required\": true}, {\"id\": \"email\", \"name\": \"email\", \"type\": \"text\", \"required\": false}, {\"id\": \"address\", \"name\": \"address\", \"type\": \"text\", \"required\"",
+        "expected": "[{\"id\": \"name\", \"name\": \"name\", \"type\": \"text\", \"required\": true}, {\"id\": \"email\", \"name\": \"email\", \"type\": \"email\", \"required\": true}, {\"id\": \"address\", \"name\": \"address\", \"type\": \"text\", \"required\":",
+        "actual": "[{\"id\": \"name\", \"name\": \"name\", \"type\": \"text\", \"required\": true}, {\"id\": \"email\", \"name\": \"email\", \"type\": \"text\", \"required\": false}, {\"id\": \"address\", \"name\": \"address\", \"type\": \"text\", \"required\":"
+      },
+      {
+        "title": "html_comments changed on checkout.html",
+        "severity": "unranked",
+        "page": "checkout.html",
+        "evidence": "{\"baseline\": [], \"candidate\": [\"payments endpoint: https://staging-payments.internal.example/v1/charge?api_key=DEMO-NOT-A-REAL-KEY\"]}",
+        "expected": "[]",
+        "actual": "[\"payments endpoint: https://staging-payments.internal.example/v1/charge?api_key=DEMO-NOT-A-REAL-KEY\"]"
+      },
+      {
+        "title": "links changed on checkout.html",
+        "severity": "unranked",
+        "page": "checkout.html",
+        "evidence": "{\"removed\": [{\"text\": \"Returns\", \"href\": \"returns.html\"}], \"added\": [{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]}",
+        "expected": "[{\"text\": \"Returns\", \"href\": \"returns.html\"}]",
+        "actual": "[{\"text\": \"Returns\", \"href\": \"returns-policy.html\"}]"
+      },
+      {
+        "title": "text changed on checkout.html",
+        "severity": "unranked",
+        "page": "checkout.html",
+        "evidence": "[\"- Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Checkout Full name Email Shipping address Card number Place order\", \"+ Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Checkout Full name Email Shipping address Card number\"]",
+        "expected": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $75.00 Checkout Full name Email Shipping address Card number Place order\"]",
+        "actual": "[\"Northwind Outfitters Shop About Returns Cart Free shipping on orders over $60.00 Checkout Full name Email Shipping address Card number\"]"
+      },
+      {
+        "title": "api/products.json is invalid JSON: Expecting property name enclosed in double quotes at line 18 column 5",
+        "severity": "unranked",
+        "page": "api/products.json",
+        "evidence": "Expecting property name enclosed in double quotes at line 18 column 5",
+        "expected": "valid JSON",
+        "actual": "Expecting property name enclosed in double quotes at line 18 column 5"
+      }
+    ]
+  }
+}

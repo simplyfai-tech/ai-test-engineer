@@ -1,0 +1,31 @@
+name: qa-agent-tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the demo shop and confirm docs/ is up to date
+        run: |
+          python site_builder/build_site.py
+          git diff --exit-code docs/
+      - name: Unit tests (tools, scorer, agent loop with scripted model)
+        run: python -m unittest discover tests -v
+      - name: Scanner baseline gate on the golden set
+        run: python -m evals.run_eval --gate
+      - name: Escalation code node runs on a real report
+        run: |
+          node -e '
+          const fs = require("fs");
+          const run = JSON.parse(fs.readFileSync("evals/results/scanner.json")).run;
+          const out = new Function("$input", fs.readFileSync("n8n/split_findings.js", "utf8"))({ first: () => ({ json: { body: run } }) });
+          if (out.length !== run.findings.length) throw new Error("split mismatch");
+          console.log(out.length + " issues would be opened");'

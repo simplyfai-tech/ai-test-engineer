@@ -1,0 +1,7 @@
+{
+  "scanner": {
+    "bug_recall": 1.0,
+    "critical_recall": 1.0,
+    "false_alarms": 7
+  }
+}
