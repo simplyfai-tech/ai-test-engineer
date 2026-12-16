@@ -100,6 +100,22 @@ class AgentLoopTests(unittest.TestCase):
             self.assertEqual(len((Path(d) / "trace.jsonl").read_text().splitlines()), 8)
         self.assertEqual(score(s["findings"])["per_bug"]["B03"]["severity_ok"], True)
 
+    def test_every_model_call_carries_langfuse_session_and_step(self):
+        from qa_agent import agent
+        seen = []
+
+        def fake_chat(messages):
+            seen.append(json.loads(json.dumps(agent._TRACE)))
+            name, args = ("crawl", {"start": "index.html"}) if len(seen) == 1 else ("finish", {"recommendation": "GO", "summary": "ok"})
+            return {"usage": {}, "choices": [{"message": {"role": "assistant", "content": None, "tool_calls": [
+                {"id": f"c{len(seen)}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}}]}
+        with tempfile.TemporaryDirectory() as d:
+            s = run(RC, STABLE, Path(d), chat=fake_chat, session_id="qa-agent-test")
+        self.assertEqual(s["session_id"], "qa-agent-test")
+        self.assertEqual([t["session_id"] for t in seen], ["qa-agent-test"] * 2)
+        self.assertEqual({t["trace"]["trace_id"] for t in seen}, {"qa-agent-test"})
+        self.assertEqual([t["trace"]["generation_name"] for t in seen], ["step 1", "step 2"])
+
     def test_budget_stops_runaway_loop(self):
         def looping_chat(messages):
             return {"usage": {"cost": 0.5}, "choices": [{"message": {"role": "assistant", "content": None, "tool_calls": [

@@ -61,6 +61,7 @@ flowchart TB
 
 - **The LLM decides, the tools measure.** Seven deterministic tools ([`qa_agent/tools.py`](qa_agent/tools.py)): `crawl`, `fetch_page`, `compare_with_baseline`, `check_links`, `check_accessibility`, `fetch_json`, `read_text`. The model never fetches or parses anything itself, so every finding traces to real tool output.
 - **Evidence or it didn't happen.** `report_finding` requires quoted evidence, expected and actual values, and a severity from a fixed rubric.
+- **Observable.** Every model call carries an OpenRouter `session_id` and `trace` (step name, model, candidate URL). With OpenRouter Broadcast connected to Langfuse, each run shows up as one session you can replay step by step.
 - **Bounded.** A step budget and a cost budget (OpenRouter returns per-call cost); a run that hits a limit ends as `INCOMPLETE`, never a silent GO.
 - **Auditable.** Every model thought, tool call and tool result goes to `trace.jsonl`.
 

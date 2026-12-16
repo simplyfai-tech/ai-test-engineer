@@ -24,6 +24,17 @@ from qa_agent.tools import Site
 MODEL = os.environ.get("QA_AGENT_MODEL", "anthropic/claude-haiku-5.5")
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 
+# Observability: OpenRouter Broadcast forwards these request fields to Langfuse (or any connected tool).
+# One run = one session and one trace; each model call is a generation named after its step.
+_TRACE: dict = {}
+
+
+def trace_fields(session_id: str, step: int, candidate: str) -> dict:
+    return {"session_id": session_id, "user": "portfolio-evals",
+            "trace": {"trace_id": session_id, "trace_name": "ai-qa-agent release gate",
+                      "generation_name": f"step {step}", "environment": "eval", "candidate": candidate,
+                      "model": MODEL}}
+
 SYSTEM = """You are a senior QA engineer running the release gate for a web shop. A release candidate (RC) is
 compared with the stable build already in production. Your job: find every defect the RC introduces, and do NOT
 report changes the release notes say are intended.
@@ -77,7 +88,7 @@ TOOLS = [
 
 def _chat(messages: list[dict]) -> dict:
     body = {"model": MODEL, "messages": messages, "temperature": 0, "usage": {"include": True},
-            "tools": [{"type": "function", "function": t} for t in TOOLS]}
+            "tools": [{"type": "function", "function": t} for t in TOOLS], **_TRACE}
     req = urllib.request.Request(OPENROUTER, data=json.dumps(body).encode(), headers={
         "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "Content-Type": "application/json",
         "X-Title": "ai-qa-agent"})
@@ -93,7 +104,8 @@ def _chat(messages: list[dict]) -> dict:
 
 
 def run(candidate: str, baseline: str, out_dir: Path, max_steps: int = 40, max_cost_usd: float = 0.50,
-        chat=_chat) -> dict:
+        chat=_chat, session_id: str | None = None) -> dict:
+    session_id = session_id or f"qa-agent-{time.strftime('%Y%m%d-%H%M%S')}"
     site = Site(candidate, baseline)
     out_dir.mkdir(parents=True, exist_ok=True)
     trace = open(out_dir / "trace.jsonl", "w")
@@ -105,6 +117,8 @@ def run(candidate: str, baseline: str, out_dir: Path, max_steps: int = 40, max_c
                 "check_accessibility": site.check_accessibility, "fetch_json": site.fetch_json}
     step = 0
     for step in range(1, max_steps + 1):
+        _TRACE.clear()
+        _TRACE.update(trace_fields(session_id, step, candidate))
         resp = chat(messages)
         usage = resp.get("usage") or {}
         cost += float(usage.get("cost") or 0)
@@ -143,7 +157,7 @@ def run(candidate: str, baseline: str, out_dir: Path, max_steps: int = 40, max_c
         "candidate": candidate, "baseline": baseline, "model": MODEL,
         "recommendation": (result or {}).get("recommendation", "INCOMPLETE"),
         "summary": (result or {}).get("summary", f"Stopped at step {step} (budget)."),
-        "steps": step, "cost_usd": round(cost, 4), "tokens": tokens, "http_requests": site.requests,
+        "steps": step, "cost_usd": round(cost, 4), "tokens": tokens, "http_requests": site.requests, "session_id": session_id,
         "findings": findings,
     }
     (out_dir / "findings.json").write_text(json.dumps(summary, indent=2))
