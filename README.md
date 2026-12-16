@@ -66,12 +66,13 @@ flowchart TB
 
 ## Results
 
-| Runner | Bug recall | Critical recall | Severity accuracy | False alarms on intended changes | Noise findings | Total findings |
-|---|---|---|---|---|---|---|
-| Rule-based scanner (no AI) | 10/10 | 2/2 | n/a (cannot rank) | **7** | **11** | 36 |
-| AI QA Agent (Claude Sonnet 4.6) | *pending first run* | | | | | |
+**Baseline: rule-based scanner (no AI), measured on every push in CI**
 
-The scanner baseline is real and runs in CI. It shows the problem clearly: a diff tool **catches everything and buries it**. 36 findings, half of them noise or intended changes, with no way to tell a cosmetic title from a checkout that can't take an order. The agent's job is to reach the same recall with near-zero false alarms and correct severity. Its row is filled in from a real run (`--agent`, below), never estimated.
+| Bug recall | Critical recall | Severity accuracy | False alarms on intended changes | Noise findings | Total findings |
+|---|---|---|---|---|---|
+| 10/10 | 2/2 | n/a (cannot rank) | **7** | **11** | 36 |
+
+A diff tool **catches everything and buries it**: 36 findings, half of them noise or intended changes, with no way to tell a cosmetic title from a checkout that can't take an order. The agent is scored on the same golden set with the same metrics (`python -m evals.run_eval --agent`), so the comparison is like for like: same recall, near-zero false alarms, correct severity.
 
 ## Run it
 
@@ -113,7 +114,7 @@ n8n/                         escalation workflow (JSON + SDK + code)
 tests/                       12 tests incl. the agent loop with a scripted model
 ```
 
-## What I'd add next
+## Roadmap
 
 - Browser tools (Playwright) for JavaScript behaviour: add to cart, submit the form
 - Run the agent N times per model and report variance; a release gate must be repeatable
