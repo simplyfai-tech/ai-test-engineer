@@ -191,8 +191,8 @@
     }
   },
   "run": {
-    "candidate": "http://127.0.0.1:53704/rc/",
-    "baseline": "http://127.0.0.1:53704/stable/",
+    "candidate": "http://127.0.0.1:56503/rc/",
+    "baseline": "http://127.0.0.1:56503/stable/",
     "model": "rule-based scanner",
     "recommendation": "NO-GO",
     "summary": "Every difference and every rule violation is reported; no triage.",

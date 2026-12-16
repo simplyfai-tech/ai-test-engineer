@@ -1,0 +1,37 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "runs": [
+    {
+      "findings": 9,
+      "bug_recall": 1.0,
+      "critical_recall": 1.0,
+      "severity_accuracy": 0.9,
+      "false_alarms": 0,
+      "precision": 1.0,
+      "steps": 6,
+      "cost_usd": 0.0086
+    },
+    {
+      "findings": 10,
+      "bug_recall": 1.0,
+      "critical_recall": 1.0,
+      "severity_accuracy": 0.9,
+      "false_alarms": 0,
+      "precision": 1.0,
+      "steps": 5,
+      "cost_usd": 0.0076,
+      "recommendation": "NO-GO"
+    },
+    {
+      "findings": 10,
+      "bug_recall": 1.0,
+      "critical_recall": 1.0,
+      "severity_accuracy": 0.8,
+      "false_alarms": 0,
+      "precision": 1.0,
+      "steps": 5,
+      "cost_usd": 0.0071,
+      "recommendation": "NO-GO"
+    }
+  ]
+}

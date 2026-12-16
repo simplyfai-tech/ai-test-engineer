@@ -66,20 +66,25 @@ flowchart TB
 
 ## Results
 
-**Baseline: rule-based scanner (no AI), measured on every push in CI**
+Same golden set, same scorer, run side by side (`python -m evals.run_eval --agent`). The agent ran three times to check it is consistent, not lucky.
 
-| Bug recall | Critical recall | Severity accuracy | False alarms on intended changes | Noise findings | Total findings |
-|---|---|---|---|---|---|
-| 10/10 | 2/2 | n/a (cannot rank) | **7** | **11** | 36 |
+| Runner | Bug recall | Critical recall | Severity accuracy | False alarms on intended changes | Noise | Total findings | Cost per run |
+|---|---|---|---|---|---|---|---|
+| Rule-based scanner (no AI, runs in CI) | 10/10 | 2/2 | n/a (cannot rank) | **7** | **11** | 36 | $0 |
+| **Agent, run 1** (Claude Haiku 5.5) | **10/10** | **2/2** | 0.9 | **0** | **0** | 9 | $0.009 |
+| **Agent, run 2** | **10/10** | **2/2** | 0.9 | **0** | **0** | 10 | $0.008 |
+| **Agent, run 3** | **10/10** | **2/2** | 0.8 | **0** | **0** | 10 | $0.007 |
 
-A diff tool **catches everything and buries it**: 36 findings, half of them noise or intended changes, with no way to tell a cosmetic title from a checkout that can't take an order. The agent is scored on the same golden set with the same metrics (`python -m evals.run_eval --agent`), so the comparison is like for like: same recall, near-zero false alarms, correct severity.
+A diff tool **catches everything and buries it**: 36 findings, half of them noise or intended changes, with no way to tell a cosmetic title from a checkout that can't take an order. The agent finds the same 10 bugs in 9 or 10 findings, leaves all three intended changes alone, and recommends **NO-GO** every time, in 5 to 6 reasoning steps for under a cent on a small model.
+
+Where it slips is severity, and it errs high: runs 2 and 3 rated the product-page price mismatch critical (golden: major), run 3 rated a broken product image major (golden: minor), and run 1 folded the minor "page title is TODO" defect into the critical "checkout can't place an order" finding. Over-ranking is the safer failure for a release gate, but it is still a miss, and the scorer counts it. Per-run findings and scores: [`evals/results/`](evals/results/).
 
 ## Run it
 
 ```bash
 python -m unittest discover tests -v            # tools, scorer, agent loop (scripted model), no key needed
 python -m evals.run_eval --gate                 # scanner baseline on the golden set
-export OPENROUTER_API_KEY=...                   # one key: Claude via OpenRouter
+export OPENROUTER_API_KEY=...                   # one key: Claude Haiku 5.5 via OpenRouter (QA_AGENT_MODEL to change)
 python -m evals.run_eval --agent                # agent + scanner, scored side by side
 python -m qa_agent.agent \
   --candidate https://simplyfai-tech.github.io/ai-qa-agent/rc/ \

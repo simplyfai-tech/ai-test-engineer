@@ -1,0 +1,230 @@
+{
+  "score": {
+    "findings": 9,
+    "bug_recall": 1.0,
+    "critical_recall": 1.0,
+    "severity_accuracy": 0.9,
+    "false_alarms": 0,
+    "unmatched": 0,
+    "precision": 1.0,
+    "missed": [],
+    "false_alarm_detail": [],
+    "unmatched_detail": [],
+    "per_bug": {
+      "B01": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "major",
+          "minor"
+        ],
+        "severity_ok": true,
+        "findings": [
+          4,
+          7
+        ]
+      },
+      "B02": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "critical",
+          "major"
+        ],
+        "severity_ok": true,
+        "findings": [
+          0,
+          5
+        ]
+      },
+      "B03": {
+        "found": true,
+        "golden_severity": "critical",
+        "reported_severity": [
+          "critical",
+          "major"
+        ],
+        "severity_ok": true,
+        "findings": [
+          2,
+          3
+        ]
+      },
+      "B04": {
+        "found": true,
+        "golden_severity": "critical",
+        "reported_severity": [
+          "critical"
+        ],
+        "severity_ok": true,
+        "findings": [
+          1
+        ]
+      },
+      "B05": {
+        "found": true,
+        "golden_severity": "minor",
+        "reported_severity": [
+          "minor"
+        ],
+        "severity_ok": true,
+        "findings": [
+          7
+        ]
+      },
+      "B06": {
+        "found": true,
+        "golden_severity": "minor",
+        "reported_severity": [
+          "minor",
+          "minor"
+        ],
+        "severity_ok": true,
+        "findings": [
+          7,
+          8
+        ]
+      },
+      "B07": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "critical",
+          "major"
+        ],
+        "severity_ok": true,
+        "findings": [
+          2,
+          3
+        ]
+      },
+      "B08": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "major"
+        ],
+        "severity_ok": true,
+        "findings": [
+          5
+        ]
+      },
+      "B09": {
+        "found": true,
+        "golden_severity": "minor",
+        "reported_severity": [
+          "critical"
+        ],
+        "severity_ok": false,
+        "findings": [
+          2
+        ]
+      },
+      "B10": {
+        "found": true,
+        "golden_severity": "major",
+        "reported_severity": [
+          "major"
+        ],
+        "severity_ok": true,
+        "findings": [
+          6
+        ]
+      }
+    }
+  },
+  "run": {
+    "candidate": "http://127.0.0.1:56503/rc/",
+    "baseline": "http://127.0.0.1:56503/stable/",
+    "model": "anthropic/claude-haiku-5.5",
+    "recommendation": "NO-GO",
+    "summary": "RC 2.4.0 fails the release gate. Nine defects were recorded: 2 critical and 4 major, plus 2 minor, and 1 critical checkout defect (see below).\n\nCritical:\n- Checkout has no 'Place order' button and its title is 'TODO', so customers cannot place orders.\n- Cart total is $112.00 while subtotal ($122.00) plus shipping ($0.00) is $122.00, so the total is wrong.\n- Trail Pack product page shows $54.00, but the catalog, API and cart use $49.00.\n\nMajor:\n- Checkout email field is no longer required and is typed as text, which is a validation regression.\n- The 'Returns' nav link points to returns-policy.html, which returns 404 on every page.\n- api/products.json returns 200 but is invalid JSON (trailing comma at line 18).\n- Checkout HTML comment exposes an internal staging payments endpoint with an api_key.\n\nMinor:\n- The headlamp image img/headlamp-v2.svg returns 404.\n- The bottle image has no alt text.\n\nIntended changes (Camp Mug added at $12.00, free-shipping threshold lowered to $60, About heading renamed to 'Who we are') were not reported as defects. The Camp Mug page itself returns 200 and shows $12.00. The threshold change is applied consistently in the banner and cart.\n\nBlockers to fix before re-running the gate: the checkout button and title, the cart total, the Trail Pack price, and the Returns link (or its target page). The validation regression, the API JSON, and the leaked endpoint should also be fixed.",
+    "steps": 6,
+    "cost_usd": 0.0086,
+    "tokens": 53349,
+    "http_requests": 23,
+    "findings": [
+      {
+        "title": "Trail Pack product page shows $54.00 while catalog, API and cart show $49.00",
+        "severity": "critical",
+        "page": "product/trail-pack.html",
+        "evidence": "fetch_page product/trail-pack.html: \"prices\": [\"$60.00\", \"$54.00\"], text \"...$54.00 Add to cart\". compare_with_baseline index.html: candidate prices [\"$60.00\", \"$49.00\", \"$24.00\", \"$35.00\", \"$12.00\"] (Ridgeline Trail Pack $49.00). fetch_json api/products.json: {\"slug\": \"trail-pack\", \"price\": 49.0}. cart.html line: \"Ridgeline Trail Pack 2 $49.00 $98.00\".",
+        "expected": "Ridgeline Trail Pack is $49.00 on the product page, consistent with the catalog, API and cart.",
+        "actual": "Product page displays $54.00 for the Trail Pack, while the catalog, API and cart use $49.00. Customers see a different price on the product page than the one they are charged.",
+        "step": 5
+      },
+      {
+        "title": "Cart total is $112.00 but subtotal is $122.00 with free shipping (total does not add up)",
+        "severity": "critical",
+        "page": "cart.html",
+        "evidence": "fetch_page cart.html text: \"Subtotal $122.00 Shipping (free over $60.00) $0.00 Total $112.00\". Line totals: \"Ridgeline Trail Pack 2 $49.00 $98.00\", \"Insulated Bottle 1 $24.00 $24.00\". Baseline total: \"Total $122.00\".",
+        "expected": "Total = subtotal + shipping = $122.00 + $0.00 = $122.00 (as in stable build).",
+        "actual": "Total shown as $112.00, $10 less than subtotal plus shipping. The customer would be undercharged or the order total is wrong.",
+        "step": 5
+      },
+      {
+        "title": "Checkout page cannot place an order: Place order button missing and page title is 'TODO'",
+        "severity": "critical",
+        "page": "checkout.html",
+        "evidence": "compare_with_baseline checkout.html: \"title\": {\"baseline\": \"Checkout | Northwind Outfitters\", \"candidate\": \"TODO\"}, \"buttons\": {\"baseline\": [\"Place order\"], \"candidate\": []}. fetch_page checkout.html: \"title\": \"TODO\", \"buttons\": [], text ends \"Full name Email Shipping address Card number\".",
+        "expected": "Checkout has a 'Place order' button and title 'Checkout | Northwind Outfitters', letting a customer place an order.",
+        "actual": "No submit button exists on checkout, so customers cannot place an order. Title is placeholder text 'TODO'.",
+        "step": 5
+      },
+      {
+        "title": "Checkout email field no longer required (validation regression)",
+        "severity": "major",
+        "page": "checkout.html",
+        "evidence": "compare_with_baseline checkout.html inputs baseline: {\"id\": \"email\", \"name\": \"email\", \"type\": \"email\", \"required\": true}; candidate: {\"id\": \"email\", \"name\": \"email\", \"type\": \"text\", \"required\": false}. fetch_page: {\"id\": \"email\", \"name\": \"email\", \"type\": \"text\", \"required\": false}.",
+        "expected": "Email is a required input of type email, validated as in the stable build.",
+        "actual": "Email is optional and typed as plain text, so orders can be submitted without a valid email address.",
+        "step": 5
+      },
+      {
+        "title": "'Returns' navigation link points to missing page returns-policy.html (404) on every page",
+        "severity": "major",
+        "page": "index.html (and all pages: about, cart, checkout, product/*)",
+        "evidence": "compare_with_baseline: links removed {\"text\": \"Returns\", \"href\": \"returns.html\"}, added {\"text\": \"Returns\", \"href\": \"returns-policy.html\"}. crawl: {\"path\": \"returns-policy.html\", \"status\": 404}. check_links index.html: {\"kind\": \"link\", \"label\": \"Returns\", \"target\": \"returns-policy.html\", \"status\": 404}; same 404 reported on about, cart, checkout, and all product pages.",
+        "expected": "Returns link resolves to a working page (returns.html, as in stable build, returning 200).",
+        "actual": "Returns link target returns-policy.html returns 404 from the header of every page.",
+        "step": 5
+      },
+      {
+        "title": "api/products.json is invalid JSON (trailing comma on Summit Headlamp entry)",
+        "severity": "major",
+        "page": "api/products.json",
+        "evidence": "fetch_json api/products.json: \"status\": 200, \"valid_json\": false, \"error\": \"Expecting property name enclosed in double quotes at line 18 column 5\". Preview: \"price\": 35.0,\\n    },",
+        "expected": "Products API returns valid JSON including trail-pack, bottle, headlamp and the new mug.",
+        "actual": "Endpoint returns HTTP 200 but the body does not parse as JSON, so API consumers break.",
+        "step": 5
+      },
+      {
+        "title": "Checkout HTML comment exposes internal staging payments endpoint with api_key",
+        "severity": "major",
+        "page": "checkout.html",
+        "evidence": "compare_with_baseline checkout.html html_comments: baseline [], candidate [\"payments endpoint: https://staging-payments.internal.example/v1/charge?api_key=DEMO-NOT-A-REAL-KEY\"]. fetch_page checkout.html html_comments: same value.",
+        "expected": "No internal URLs or API keys in page source (stable build has no such comment).",
+        "actual": "Page source exposes an internal staging payments URL with an api_key query parameter. Even if the key is a demo value, this is a security regression.",
+        "step": 5
+      },
+      {
+        "title": "Summit Headlamp image returns 404 (img/headlamp-v2.svg)",
+        "severity": "minor",
+        "page": "index.html, product/headlamp.html",
+        "evidence": "check_links index.html: {\"kind\": \"image\", \"label\": \"Black LED headlamp\", \"target\": \"img/headlamp-v2.svg\", \"status\": 404}; same on product/headlamp.html. compare_with_baseline images added: {\"src\": \"img/headlamp-v2.svg\", \"alt\": \"Black LED headlamp\"}.",
+        "expected": "Headlamp image loads (img/headlamp.svg or a valid v2 file).",
+        "actual": "Image file is missing, so the product image is broken on the catalog and headlamp pages.",
+        "step": 5
+      },
+      {
+        "title": "Insulated Bottle image has no alt text on index and product page",
+        "severity": "minor",
+        "page": "index.html, product/bottle.html",
+        "evidence": "check_accessibility index.html: \"images_missing_alt\": [\"img/bottle.svg\"]; check_accessibility product/bottle.html: \"images_missing_alt\": [\"img/bottle.svg\"]. Baseline alt was \"Steel insulated water bottle\".",
+        "expected": "Bottle image has alt text \"Steel insulated water bottle\" as in stable build.",
+        "actual": "Bottle image has no alt attribute, a regression from the stable build.",
+        "step": 5
+      }
+    ]
+  }
+}
