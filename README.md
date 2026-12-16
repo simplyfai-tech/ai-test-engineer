@@ -1,6 +1,6 @@
 # AI Test Engineer
 
-**An LLM test engineer that runs the release gate on a web app: it compares a release candidate with the stable build, reads the release notes, decides which differences are defects, and files each one with evidence and severity. It is scored against faults injected on purpose, the way a hardware-in-the-loop bench is.**
+**An AI that checks a website update for bugs before it goes live, graded against bugs we hid on purpose.**
 
 Python (stdlib only) · Claude via OpenRouter (tool calling) · Langfuse · n8n · GitHub Actions · GitHub Pages
 
@@ -25,6 +25,8 @@ Before a website update goes live, someone has to check that nothing broke. This
 - **Severity:** how bad a bug is (critical, major, minor).
 
 ---
+
+**For engineers:** An LLM test engineer that runs the release gate on a web app: it compares a release candidate with the stable build, reads the release notes, decides which differences are defects, and files each one with evidence and severity. It is scored against faults injected on purpose, the way a hardware-in-the-loop bench is.
 
 ## Try it in one command
 
