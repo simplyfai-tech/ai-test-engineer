@@ -2,7 +2,7 @@
 
 **An LLM test engineer that runs the release gate on a web app: it compares a release candidate with the stable build, reads the release notes, decides which differences are defects, and files each one with evidence and severity. It is scored against faults injected on purpose, the way a hardware-in-the-loop bench is.**
 
-Python (stdlib only) · Claude via OpenRouter (tool calling) · n8n · GitHub Actions · GitHub Pages
+Python (stdlib only) · Claude via OpenRouter (tool calling) · Langfuse · n8n · GitHub Actions · GitHub Pages
 
 ![tests](https://github.com/simplyfai-tech/ai-qa-agent/actions/workflows/test.yml/badge.svg)
 
@@ -79,6 +79,19 @@ Same golden set, same scorer, run side by side (`python -m evals.run_eval --agen
 A diff tool **catches everything and buries it**: 36 findings, half of them noise or intended changes, with no way to tell a cosmetic title from a checkout that can't take an order. The agent finds the same 10 bugs in 9 or 10 findings, leaves all three intended changes alone, and recommends **NO-GO** every time, in 5 to 6 reasoning steps for under a cent on a small model.
 
 Where it slips is severity, and it errs high: runs 2 and 3 rated the product-page price mismatch critical (golden: major), run 3 rated a broken product image major (golden: minor), and run 1 folded the minor "page title is TODO" defect into the critical "checkout can't place an order" finding. Over-ranking is the safer failure for a release gate, but it is still a miss, and the scorer counts it. Per-run findings and scores: [`evals/results/`](evals/results/).
+
+## Observability (Langfuse)
+
+Every model call goes through OpenRouter. With [OpenRouter Broadcast](https://openrouter.ai/docs/guides/features/broadcast) connected to [Langfuse](https://langfuse.com), calls are traced with no tracing SDK in the code: each request carries `session_id`, `user` and a `trace` object, and OpenRouter forwards them. Traces hold full prompts and outputs; everything sent here is public or fictional data.
+
+| Langfuse | Here |
+|---|---|
+| Session | one release-gate run, `qa-agent-<timestamp>` (also saved as `session_id` in the run summary) |
+| Trace | the same run, named `ai-qa-agent release gate` |
+| Generation | each reasoning step, `step 1` … `step N`: the tool calls it chose, tokens and cost |
+| Metadata | model, candidate URL, `environment=eval` |
+
+Replaying a session shows the agent's plan → act → observe → judge loop step by step, which is the quickest way to see *why* it rated a finding critical. Implementation: `trace_fields()` in [`qa_agent/agent.py`](qa_agent/agent.py); a unit test checks every call is tagged.
 
 ## Run it
 
