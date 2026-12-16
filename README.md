@@ -6,6 +6,26 @@ Python (stdlib only) · Claude via OpenRouter (tool calling) · Langfuse · n8n 
 
 ![tests](https://github.com/simplyfai-tech/ai-test-engineer/actions/workflows/test.yml/badge.svg)
 
+## In plain English
+
+Before a website update goes live, someone has to check that nothing broke. This project gives that job to an AI.
+
+**Think of it like** a spot-the-difference puzzle with an answer key. We built a small online shop twice: the version that is live now, and a new version where we hid 10 bugs on purpose (a wrong cart total, a missing "Place order" button, a broken link...) plus 3 changes that are *supposed* to be there.
+
+**What happens when you run it**
+1. The AI opens both versions of the shop and reads the release notes.
+2. It clicks around: compares pages, checks prices, links, images and the product data.
+3. It writes a report: each bug, where it is and how serious it is, then says whether the update should ship.
+
+**What we measured:** in all 3 scored runs the AI found all 10 bugs and never flagged the 3 intended changes. A plain rule-based checker also found the 10 bugs, but buried them in 36 alerts. One AI run costs 1 to 2 cents.
+
+**Words we use**
+- **Release candidate:** the new version waiting to go live.
+- **False alarm:** reporting something that was meant to change.
+- **Severity:** how bad a bug is (critical, major, minor).
+
+---
+
 ## Try it in one command
 
 Needs only [Docker](https://docs.docker.com/get-docker/).
